@@ -1,0 +1,1010 @@
+
+/* =====================================================
+   HERO LAZY SUSAN
+   CINEMATIC INTRO + CONTINUOUS NEON GREEN ENERGY
+===================================================== */
+
+.hero-stage-bg {
+  --hero-neon: #39ff14;
+  --hero-neon-bright: #16ff00;
+  --hero-neon-light: #c8ffab;
+
+  position: relative;
+
+  background:
+    radial-gradient(
+      circle at 22% 35%,
+      rgba(168, 12, 34, 0.55) 0%,
+      transparent 55%
+    ),
+    linear-gradient(
+      112deg,
+      #6f0514 0%,
+      #4d030d 45%,
+      #370209 53.5%,
+      #f4f2ed 53.65%,
+      #efece6 100%
+    );
+}
+
+/* =====================================================
+   AUTOMATIC OPENING ANIMATION
+===================================================== */
+
+.hero-intro-running .hero-visual {
+  animation: heroVisualEntrance 0.8s ease-out both;
+}
+
+@keyframes heroVisualEntrance {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =====================================================
+   HERO VISUAL
+===================================================== */
+
+.hero-visual {
+  isolation: isolate;
+}
+
+.hero-wheel-container {
+  position: relative;
+
+  width: min(340px, 85vw);
+  height: min(340px, 85vw);
+
+  overflow: visible;
+}
+
+/* =====================================================
+   MAIN PORCELAIN ROTATING TABLE
+===================================================== */
+
+.hero-turntable-plate {
+  position: relative;
+
+  background: radial-gradient(
+    circle at 55% 45%,
+    #ffffff 0%,
+    #f8f6f1 68%,
+    #ebe6dc 100%
+  );
+
+  box-shadow:
+    0 28px 65px rgba(24, 3, 7, 0.28),
+    inset 0 2px 10px rgba(255, 255, 255, 0.95);
+
+  transition:
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+
+  transform-origin: center center;
+
+  overflow: visible;
+
+  will-change: transform;
+}
+
+/* =====================================================
+   AUTOMATIC 360 DEGREE TABLE ROTATION
+===================================================== */
+
+.hero-auto-rotating {
+  will-change: transform;
+}
+
+.hero-auto-rotating .hero-food-button {
+  cursor: default;
+}
+
+/* =====================================================
+   FOOD DISH SLOT
+===================================================== */
+
+.hero-dish-slot {
+  position: absolute;
+
+  overflow: visible;
+
+  transform-origin: center center;
+
+  transition:
+    left 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.5s ease;
+
+  will-change: transform;
+}
+
+/* =====================================================
+   CENTER BRAND LOGO
+===================================================== */
+
+.hero-center-logo {
+  transition: opacity 0.4s ease;
+}
+
+.hero-center-logo-hidden {
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+/* =====================================================
+   FOOD IMAGE BUTTON
+===================================================== */
+
+.hero-food-button {
+  position: relative;
+
+  cursor: pointer;
+
+  border: none;
+
+  box-shadow:
+    0 14px 28px rgba(0, 0, 0, 0.28),
+    inset 0 1px 3px rgba(255, 255, 255, 0.9);
+
+  transition:
+    box-shadow 0.4s ease,
+    filter 0.4s ease;
+}
+
+.hero-food-button-active {
+  box-shadow:
+    0 8px 25px rgba(0, 0, 0, 0.22),
+    0 0 10px rgba(57, 255, 20, 0.45),
+    0 0 20px rgba(22, 255, 0, 0.25);
+}
+
+.hero-food-button:focus-visible {
+  outline: 3px solid #39ff14;
+
+  outline-offset: 5px;
+}
+
+.hero-food-button:disabled {
+  cursor: default;
+}
+
+/* =====================================================
+   CONTROL BUTTONS
+===================================================== */
+
+.hero-control-button:disabled {
+  cursor: wait;
+
+  opacity: 0.65;
+}
+
+.hero-control-button:focus-visible {
+  outline: 2px solid #39ff14;
+
+  outline-offset: 4px;
+}
+
+/* =====================================================
+   NEON GREEN ENERGY WRAPPER
+===================================================== */
+
+.hero-energy {
+  position: absolute;
+
+  inset: 0;
+
+  z-index: 0;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  overflow: visible;
+
+  opacity: 0.85;
+
+  transition: opacity 0.45s ease;
+}
+
+.hero-energy--focus {
+  opacity: 1;
+}
+
+/* =====================================================
+   SOFT GREEN DIFFUSED OUTER GLOW
+===================================================== */
+
+.hero-neon-glow {
+  position: absolute;
+
+  inset: -30%;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle,
+    transparent 32%,
+    rgba(57, 255, 20, 0.12) 39%,
+    rgba(57, 255, 20, 0.55) 46%,
+    rgba(22, 255, 0, 0.95) 51%,
+    rgba(57, 255, 20, 0.85) 55%,
+    rgba(57, 255, 20, 0.45) 61%,
+    rgba(57, 255, 20, 0.15) 68%,
+    transparent 75%
+  );
+
+  filter: blur(7px);
+
+  animation:
+    heroNeonGlowPulse 2.6s ease-in-out infinite;
+
+  will-change: transform, opacity;
+}
+
+/* =====================================================
+   MAIN ELECTRIC GREEN RING
+===================================================== */
+
+.hero-neon-ring {
+  position: absolute;
+
+  inset: -10%;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  border: 5px solid #39ff14;
+
+  background: transparent;
+
+  box-shadow:
+    0 0 4px #d4ffb0,
+    0 0 8px #39ff14,
+    0 0 16px #16ff00,
+    0 0 28px rgba(22, 255, 0, 0.9),
+    0 0 42px rgba(57, 255, 20, 0.5),
+    inset 0 0 6px #39ff14,
+    inset 0 0 14px rgba(22, 255, 0, 0.8);
+
+  animation:
+    heroNeonRingPulse 2.6s ease-in-out infinite;
+
+  will-change: transform, opacity;
+}
+
+/* =====================================================
+   BRIGHT INNER NEON RIM
+===================================================== */
+
+.hero-neon-inner-rim {
+  position: absolute;
+
+  inset: -5%;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  border: 2px solid #c8ffab;
+
+  box-shadow:
+    0 0 5px #ffffff,
+    0 0 8px #39ff14,
+    0 0 16px #16ff00,
+    inset 0 0 6px #39ff14;
+
+  animation:
+    heroInnerRimPulse 2s ease-in-out infinite;
+}
+
+/* =====================================================
+   CONTINUOUS 360 DEGREE GREEN ENERGY ROTATION
+===================================================== */
+
+.hero-energy-rotator {
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  overflow: visible;
+
+  transform-origin: center center;
+
+  animation:
+    heroContinuousEnergyRotation 8s linear infinite;
+
+  will-change: transform;
+}
+
+@keyframes heroContinuousEnergyRotation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================
+   ROTATING GREEN ENERGY ORBIT
+===================================================== */
+
+.hero-neon-orbit {
+  position: absolute;
+
+  inset: -15%;
+
+  border-radius: 48% 52% 50% 49%;
+
+  pointer-events: none;
+
+  border: 3px solid transparent;
+
+  border-top-color: #39ff14;
+
+  border-bottom-color: #80ff45;
+
+  border-left-color: rgba(57, 255, 20, 0.45);
+
+  border-right-color: rgba(22, 255, 0, 0.12);
+
+  filter:
+    drop-shadow(0 0 3px #39ff14)
+    drop-shadow(0 0 7px #16ff00);
+
+  animation:
+    heroOrbit 4s linear infinite;
+
+  will-change: transform;
+}
+
+/* =====================================================
+   SECOND GREEN ENERGY ORBIT
+===================================================== */
+
+.hero-neon-orbit-secondary {
+  position: absolute;
+
+  inset: -19%;
+
+  border-radius: 52% 48% 49% 51%;
+
+  pointer-events: none;
+
+  border: 2px solid transparent;
+
+  border-top-color: rgba(57, 255, 20, 0.9);
+
+  border-right-color: rgba(57, 255, 20, 0.5);
+
+  border-bottom-color: rgba(22, 255, 0, 0.2);
+
+  filter: drop-shadow(0 0 5px #39ff14);
+
+  animation:
+    heroOrbitReverse 5s linear infinite;
+
+  will-change: transform;
+}
+
+/* =====================================================
+   ELECTRIC LIGHT WAVE
+===================================================== */
+
+.hero-neon-electric-wave {
+  position: absolute;
+
+  inset: -12%;
+
+  border-radius: 50%;
+
+  padding: 5px;
+
+  pointer-events: none;
+
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    transparent 25deg,
+    rgba(57, 255, 20, 0.2) 45deg,
+    #39ff14 65deg,
+    #d4ffb0 85deg,
+    #16ff00 100deg,
+    transparent 135deg,
+    transparent 180deg,
+    rgba(57, 255, 20, 0.5) 220deg,
+    #39ff14 245deg,
+    #ffffff 255deg,
+    #16ff00 270deg,
+    transparent 310deg,
+    transparent 360deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  mask-composite: exclude;
+
+  animation:
+    heroElectricWaveRotation 3s linear infinite;
+
+  will-change: transform;
+}
+
+/* =====================================================
+   SECOND ELECTRIC LIGHT WAVE
+===================================================== */
+
+.hero-neon-electric-wave-secondary {
+  position: absolute;
+
+  inset: -20%;
+
+  border-radius: 50%;
+
+  padding: 2px;
+
+  pointer-events: none;
+
+  background: conic-gradient(
+    from 90deg,
+    transparent 0deg,
+    transparent 80deg,
+    rgba(57, 255, 20, 0.2) 110deg,
+    #39ff14 135deg,
+    #a3ff82 150deg,
+    transparent 185deg,
+    transparent 270deg,
+    #16ff00 300deg,
+    transparent 340deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  mask-composite: exclude;
+
+  animation:
+    heroElectricWaveReverse 4.5s linear infinite;
+
+  will-change: transform;
+}
+
+/* =====================================================
+   FLOATING GREEN ENERGY PARTICLES
+===================================================== */
+
+.hero-neon-spark {
+  position: absolute;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  background-color: #39ff14;
+
+  box-shadow:
+    0 0 4px #39ff14,
+    0 0 8px #16ff00,
+    0 0 14px rgba(57, 255, 20, 0.8);
+
+  animation:
+    heroSparkPulse 2.4s ease-in-out infinite;
+
+  will-change: transform, opacity;
+}
+
+/* =====================================================
+   STRONGER NEON ENERGY WHEN ZOOMED IN
+===================================================== */
+
+.hero-energy--focus .hero-neon-glow {
+  filter: blur(5px);
+}
+
+.hero-energy--focus .hero-neon-ring {
+  border-width: 6px;
+
+  box-shadow:
+    0 0 6px #c8ffab,
+    0 0 12px #39ff14,
+    0 0 22px #16ff00,
+    0 0 38px rgba(22, 255, 0, 0.9),
+    0 0 55px rgba(57, 255, 20, 0.5),
+    inset 0 0 12px #39ff14;
+}
+
+.hero-energy--focus .hero-neon-electric-wave {
+  padding: 6px;
+}
+
+/* =====================================================
+   GREEN GLOW PULSE ANIMATION
+===================================================== */
+
+@keyframes heroNeonGlowPulse {
+  0%,
+  100% {
+    transform: scale(0.97);
+
+    opacity: 0.75;
+  }
+
+  50% {
+    transform: scale(1.06);
+
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   GREEN RING PULSE ANIMATION
+===================================================== */
+
+@keyframes heroNeonRingPulse {
+  0%,
+  100% {
+    transform: scale(0.99);
+
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: scale(1.045);
+
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   INNER RIM PULSE
+===================================================== */
+
+@keyframes heroInnerRimPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   CLOCKWISE ENERGY ROTATION
+===================================================== */
+
+@keyframes heroOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* =====================================================
+   REVERSE ENERGY ROTATION
+===================================================== */
+
+@keyframes heroOrbitReverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* =====================================================
+   ELECTRIC WAVE ROTATION
+===================================================== */
+
+@keyframes heroElectricWaveRotation {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes heroElectricWaveReverse {
+  from {
+    transform: rotate(360deg);
+  }
+
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+/* =====================================================
+   GREEN SPARK ANIMATION
+===================================================== */
+
+@keyframes heroSparkPulse {
+  0%,
+  100% {
+    transform:
+      translate(-50%, -50%)
+      scale(0.6);
+
+    opacity: 0.3;
+  }
+
+  40% {
+    transform:
+      translate(-50%, -50%)
+      scale(1.5);
+
+    opacity: 1;
+  }
+
+  75% {
+    transform:
+      translate(-50%, -50%)
+      scale(0.9);
+
+    opacity: 0.65;
+  }
+}
+
+/* =====================================================
+   ACTIVE FOCUS BUTTON
+===================================================== */
+
+.hero-focus-btn-active {
+  background-color: #39ff14;
+
+  color: #052e16;
+
+  border: 1px solid #80ff45;
+
+  box-shadow:
+    0 0 10px rgba(57, 255, 20, 0.55),
+    0 0 20px rgba(57, 255, 20, 0.35);
+
+  transition:
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    transform 0.3s ease;
+}
+
+.hero-focus-btn-active:hover:not(:disabled) {
+  background-color: #62ff3d;
+
+  box-shadow:
+    0 0 15px rgba(57, 255, 20, 0.75),
+    0 0 30px rgba(57, 255, 20, 0.45);
+
+  transform: translateY(-1px);
+}
+
+/* =====================================================
+   INGREDIENT CONNECTION LINES
+===================================================== */
+
+.hero-ingredient-callouts {
+  animation: heroCalloutEntrance 0.5s ease both;
+}
+
+@keyframes heroCalloutEntrance {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+.hero-callout-position {
+  transform: translateY(-50%);
+}
+
+/* =====================================================
+   INGREDIENT BADGES
+===================================================== */
+
+.hero-callout-badge {
+  position: relative;
+
+  background: rgba(72, 72, 78, 0.92);
+
+  border: 1px solid rgba(255, 255, 255, 0.35);
+
+  backdrop-filter: blur(6px);
+
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.18);
+
+  opacity: 0;
+
+  animation:
+    heroBadgeSlide 0.38s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    forwards;
+}
+
+.hero-callout-dot {
+  display: inline-block;
+
+  flex-shrink: 0;
+
+  background-color: #39ff14;
+
+  box-shadow:
+    0 0 4px #39ff14,
+    0 0 8px #16ff00;
+}
+
+@keyframes heroBadgeSlide {
+  from {
+    opacity: 0;
+
+    transform:
+      translateX(-10px)
+      scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateX(0)
+      scale(1);
+  }
+}
+
+/* =====================================================
+   FOOD STEAM EFFECT
+===================================================== */
+
+.hero-steam-container {
+  filter: drop-shadow(
+    0 0 4px rgba(255, 255, 255, 0.5)
+  );
+}
+
+@keyframes heroSteamRise {
+  0% {
+    transform:
+      translateY(10px)
+      scaleX(0.9);
+
+    opacity: 0;
+  }
+
+  35% {
+    opacity: 0.72;
+  }
+
+  100% {
+    transform:
+      translateY(-42px)
+      scaleX(1.25);
+
+    opacity: 0;
+  }
+}
+
+.hero-steam-1 {
+  animation:
+    heroSteamRise 2.3s ease-out infinite;
+}
+
+.hero-steam-2 {
+  animation:
+    heroSteamRise 2.3s ease-out 0.75s infinite;
+}
+
+.hero-steam-3 {
+  animation:
+    heroSteamRise 2.3s ease-out 1.4s infinite;
+}
+
+/* =====================================================
+   MOBILE INGREDIENT BADGES
+===================================================== */
+
+.hero-mobile-ingredient {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  padding: 7px 12px;
+
+  background: rgba(72, 72, 78, 0.92);
+
+  color: #ffffff;
+
+  border-radius: 20px;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (min-width: 640px) {
+  .hero-wheel-container {
+    width: 470px;
+
+    height: 470px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero-stage-bg {
+    background:
+      radial-gradient(
+        circle at 30% 25%,
+        rgba(168, 12, 34, 0.6) 0%,
+        transparent 55%
+      ),
+      linear-gradient(
+        172deg,
+        #6f0514 0%,
+        #3d030a 56%,
+        #f4f2ed 56.2%,
+        #efece6 100%
+      );
+  }
+
+  .hero-visual {
+    padding-top: 35px;
+
+    padding-bottom: 35px;
+  }
+}
+
+/* =====================================================
+   LARGE DESKTOP RESPONSIVE
+===================================================== */
+
+@media (min-width: 1280px) {
+  .hero-wheel-container {
+    width: 520px;
+
+    height: 520px;
+  }
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 639px) {
+  .hero-wheel-container {
+    width: min(320px, 78vw);
+
+    height: min(320px, 78vw);
+  }
+
+  .hero-neon-ring {
+    border-width: 3px;
+
+    box-shadow:
+      0 0 5px #39ff14,
+      0 0 12px #16ff00,
+      0 0 20px rgba(57, 255, 20, 0.6),
+      inset 0 0 8px #39ff14;
+  }
+
+  .hero-energy--focus .hero-neon-ring {
+    border-width: 4px;
+  }
+
+  .hero-neon-glow {
+    inset: -24%;
+
+    filter: blur(5px);
+  }
+
+  .hero-neon-orbit {
+    border-width: 2px;
+  }
+
+  .hero-neon-orbit-secondary {
+    border-width: 1px;
+  }
+
+  .hero-neon-inner-rim {
+    border-width: 1.5px;
+  }
+
+  .hero-neon-electric-wave {
+    padding: 3px;
+  }
+
+  .hero-energy--focus .hero-neon-electric-wave {
+    padding: 4px;
+  }
+
+  .hero-neon-electric-wave-secondary {
+    padding: 1px;
+  }
+
+  .hero-visual {
+    padding-top: 25px;
+
+    padding-bottom: 30px;
+  }
+
+  .hero-mobile-ingredients {
+    padding-bottom: 15px;
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-intro-running .hero-visual,
+  .hero-energy *,
+  .hero-steam-1,
+  .hero-steam-2,
+  .hero-steam-3,
+  .hero-ingredient-callouts,
+  .hero-stage-bg .animate-marquee,
+  .hero-stage-bg .animate-fade-up {
+    animation: none !important;
+  }
+
+  .hero-turntable-plate,
+  .hero-dish-slot,
+  .hero-center-logo > div,
+  .hero-food-button,
+  .hero-food-button img {
+    transition: none !important;
+  }
+
+  .hero-callout-badge {
+    animation: none !important;
+
+    opacity: 1;
+  }
+}

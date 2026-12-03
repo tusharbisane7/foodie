@@ -1,0 +1,1166 @@
+
+/* =====================================================
+   FOODIE PREMIUM CINEMATIC SPLASH SCREEN
+===================================================== */
+
+.foodie-splash-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+
+  padding: 24px;
+  overflow: hidden;
+  isolation: isolate;
+
+  color: #ffffff;
+
+  background:
+    radial-gradient(
+      ellipse at 50% 42%,
+      #730f20 0%,
+      #460810 28%,
+      #210307 58%,
+      #0c0103 100%
+    );
+
+  box-sizing: border-box;
+}
+
+.foodie-splash-stage *,
+.foodie-splash-stage *::before,
+.foodie-splash-stage *::after {
+  box-sizing: border-box;
+}
+
+/* =====================================================
+   PREMIUM BACKGROUND TEXTURE
+===================================================== */
+
+.foodie-splash-texture {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  pointer-events: none;
+
+  opacity: 0.12;
+
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      transparent 0,
+      transparent 5px,
+      rgba(255, 255, 255, 0.025) 6px,
+      transparent 7px
+    );
+}
+
+/* =====================================================
+   AMBIENT BACKGROUND LIGHT
+===================================================== */
+
+.foodie-splash-halo {
+  position: absolute;
+
+  left: 50%;
+  top: 45%;
+
+  width: min(650px, 95vw);
+  aspect-ratio: 1;
+
+  transform: translate(-50%, -50%);
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle,
+    rgba(234, 88, 12, 0.13),
+    rgba(185, 28, 28, 0.08) 40%,
+    transparent 72%
+  );
+
+  filter: blur(45px);
+
+  animation:
+    foodieAmbientPulse 3s ease-in-out infinite;
+}
+
+@keyframes foodieAmbientPulse {
+  0%,
+  100% {
+    opacity: 0.6;
+
+    transform:
+      translate(-50%, -50%) scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+
+    transform:
+      translate(-50%, -50%) scale(1.15);
+  }
+}
+
+/* =====================================================
+   BACKGROUND DECORATIVE RINGS
+===================================================== */
+
+.foodie-splash-ring {
+  position: absolute;
+
+  left: 50%;
+  top: 50%;
+
+  aspect-ratio: 1;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  transform: translate(-50%, -50%);
+}
+
+.foodie-splash-ring-one {
+  width: min(620px, 90vw);
+
+  border:
+    1px solid rgba(250, 204, 21, 0.07);
+}
+
+.foodie-splash-ring-two {
+  width: min(750px, 110vw);
+
+  border:
+    1px solid rgba(250, 204, 21, 0.035);
+}
+
+/* =====================================================
+   MAIN SPLASH CONTENT
+===================================================== */
+
+.foodie-splash-content {
+  position: relative;
+
+  z-index: 5;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  max-width: 650px;
+
+  text-align: center;
+
+  animation:
+    foodieContentEntrance 0.65s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+@keyframes foodieContentEntrance {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(20px) scale(0.92);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0) scale(1);
+  }
+}
+
+/* =====================================================
+   WOK EMBLEM
+===================================================== */
+
+.foodie-wok-emblem {
+  position: relative;
+
+  width: 210px;
+  height: 160px;
+
+  margin-bottom: 10px;
+
+  animation:
+    foodieWokEntrance 0.8s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    both;
+}
+
+.foodie-wok-svg {
+  position: relative;
+
+  z-index: 2;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+
+  filter:
+    drop-shadow(
+      0 12px 12px rgba(0, 0, 0, 0.4)
+    );
+}
+
+@keyframes foodieWokEntrance {
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(30px)
+      scale(0.65)
+      rotate(-12deg);
+  }
+
+  70% {
+    opacity: 1;
+
+    transform:
+      translateY(-4px)
+      scale(1.06)
+      rotate(2deg);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1)
+      rotate(0deg);
+  }
+}
+
+/* =====================================================
+   WOK FIRE AMBIENT GLOW
+===================================================== */
+
+.foodie-wok-ambient-glow {
+  position: absolute;
+
+  top: 5%;
+  left: 15%;
+
+  width: 70%;
+  height: 85%;
+
+  border-radius: 50%;
+
+  background: radial-gradient(
+    circle,
+    rgba(249, 115, 22, 0.35),
+    rgba(234, 88, 12, 0.12) 45%,
+    transparent 75%
+  );
+
+  filter: blur(24px);
+
+  animation:
+    foodieFireGlow 1.6s ease-in-out infinite;
+}
+
+@keyframes foodieFireGlow {
+  0%,
+  100% {
+    opacity: 0.65;
+    transform: scale(0.95);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+/* =====================================================
+   REALISTIC HOT FLAME ANIMATION
+===================================================== */
+
+.foodie-main-flame {
+  transform-box: fill-box;
+
+  transform-origin: center bottom;
+
+  animation:
+    foodieFlameFlicker 1.25s
+    ease-in-out infinite;
+}
+
+@keyframes foodieFlameFlicker {
+  0%,
+  100% {
+    transform:
+      scaleX(1)
+      scaleY(1)
+      rotate(-2deg);
+
+    filter:
+      drop-shadow(
+        0 0 12px rgba(249, 115, 22, 0.65)
+      );
+  }
+
+  25% {
+    transform:
+      scaleX(0.93)
+      scaleY(1.09)
+      rotate(2deg);
+
+    filter:
+      drop-shadow(
+        0 0 20px rgba(249, 115, 22, 0.9)
+      );
+  }
+
+  55% {
+    transform:
+      scaleX(1.05)
+      scaleY(0.96)
+      rotate(-3deg);
+  }
+
+  80% {
+    transform:
+      scaleX(0.97)
+      scaleY(1.05)
+      rotate(1deg);
+  }
+}
+
+.foodie-inner-flame {
+  transform-box: fill-box;
+
+  transform-origin: center bottom;
+
+  animation:
+    foodieInnerFlame 0.8s
+    ease-in-out infinite alternate;
+}
+
+@keyframes foodieInnerFlame {
+  from {
+    transform: scaleY(0.92);
+    opacity: 0.8;
+  }
+
+  to {
+    transform: scaleY(1.08);
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   RISING FIRE PARTICLES
+===================================================== */
+
+.foodie-fire-particles {
+  position: absolute;
+
+  top: -30px;
+  left: 10%;
+
+  width: 80%;
+  height: 125px;
+
+  z-index: 3;
+
+  pointer-events: none;
+
+  overflow: visible;
+}
+
+.foodie-spark-particle {
+  position: absolute;
+
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  animation:
+    foodieSparkAscend
+    var(--duration, 1.8s)
+    cubic-bezier(0.2, 0.7, 0.4, 1)
+    var(--delay, 0s)
+    infinite;
+}
+
+@keyframes foodieSparkAscend {
+  0% {
+    transform:
+      translate(0, 0)
+      scale(0.4);
+
+    opacity: 0;
+  }
+
+  18% {
+    opacity: 1;
+  }
+
+  70% {
+    opacity: 0.7;
+  }
+
+  100% {
+    transform:
+      translate(
+        var(--drift, 8px),
+        var(--rise, -110px)
+      )
+      scale(0.2);
+
+    opacity: 0;
+  }
+}
+
+/* =====================================================
+   FOODIE BRAND LOGO
+===================================================== */
+
+.foodie-brand-wrapper {
+  position: relative;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  max-width: 100%;
+}
+
+.foodie-brand-name {
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 2px;
+
+  margin: 0;
+
+  font-family:
+    var(--font-fredoka, "Arial Black"),
+    var(--font-oswald, Impact),
+    sans-serif;
+
+  font-size: clamp(54px, 12vw, 105px);
+
+  font-weight: 900;
+
+  line-height: 1.05;
+
+  letter-spacing: 0.025em;
+
+  color: #fff8eb;
+
+  text-shadow:
+    0 3px 0 #c8ad91,
+    0 6px 0 #7c4d37,
+    0 12px 25px rgba(0, 0, 0, 0.6);
+
+  white-space: nowrap;
+}
+
+/* =====================================================
+   INDIVIDUAL LETTER ANIMATION
+===================================================== */
+
+.foodie-brand-letter {
+  display: inline-block;
+
+  opacity: 0;
+
+  transform-origin: center bottom;
+
+  animation:
+    foodieLetterPop 0.65s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    var(--letter-delay, 0ms)
+    both;
+}
+
+@keyframes foodieLetterPop {
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(32px)
+      scale(0.65)
+      rotate(-8deg);
+
+    filter: blur(5px);
+  }
+
+  65% {
+    opacity: 1;
+
+    transform:
+      translateY(-5px)
+      scale(1.06)
+      rotate(2deg);
+
+    filter: blur(0);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1)
+      rotate(0deg);
+
+    filter: blur(0);
+  }
+}
+
+/* =====================================================
+   RED CHILLI SYMBOL
+===================================================== */
+
+.foodie-chilli-symbol {
+  position: absolute;
+
+  top: -16px;
+  right: -35px;
+
+  width: 48px;
+  height: 68px;
+
+  transform-origin: center top;
+
+  opacity: 0;
+
+  animation:
+    foodieChilliEntrance 0.65s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    1050ms forwards;
+}
+
+.foodie-chilli-symbol svg {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  overflow: visible;
+
+  filter:
+    drop-shadow(
+      0 5px 8px rgba(0, 0, 0, 0.45)
+    );
+
+  animation:
+    foodieChilliSwing 2.8s
+    ease-in-out 1.7s infinite;
+}
+
+@keyframes foodieChilliEntrance {
+  from {
+    opacity: 0;
+
+    transform:
+      translateY(-20px)
+      scale(0.4)
+      rotate(-25deg);
+  }
+
+  to {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      scale(1)
+      rotate(18deg);
+  }
+}
+
+@keyframes foodieChilliSwing {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+/* =====================================================
+   GOLDEN DIVIDER
+===================================================== */
+
+.foodie-brand-divider {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 170px;
+
+  margin: 21px auto 16px;
+
+  opacity: 0;
+
+  animation:
+    foodieFadeIn 0.5s ease 1.1s forwards;
+}
+
+.foodie-brand-divider span {
+  flex: 1;
+
+  height: 1px;
+
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d4a34c
+  );
+}
+
+.foodie-brand-divider span:last-child {
+  transform: rotate(180deg);
+}
+
+.foodie-brand-divider i {
+  width: 6px;
+  height: 6px;
+
+  background: #facc15;
+
+  transform: rotate(45deg);
+
+  box-shadow:
+    0 0 12px rgba(250, 204, 21, 0.6);
+}
+
+/* =====================================================
+   SUBTITLE
+===================================================== */
+
+.foodie-splash-subtitle {
+  margin: 0;
+
+  font-family:
+    var(--font-oswald, Arial),
+    sans-serif;
+
+  font-size: clamp(9px, 2.5vw, 14px);
+
+  font-weight: 700;
+
+  line-height: 1.6;
+
+  letter-spacing: 0.25em;
+
+  color: #facc15;
+
+  text-transform: uppercase;
+
+  white-space: nowrap;
+}
+
+.foodie-type-char {
+  display: inline-block;
+
+  opacity: 0;
+
+  animation:
+    foodieTypeCharReveal 0.22s
+    ease-out
+    var(--type-delay, 0ms)
+    forwards;
+}
+
+@keyframes foodieTypeCharReveal {
+  from {
+    opacity: 0;
+
+    transform: translateY(7px);
+
+    filter: blur(2px);
+  }
+
+  to {
+    opacity: 1;
+
+    transform: translateY(0);
+
+    filter: blur(0);
+  }
+}
+
+/* =====================================================
+   LOADING SECTION
+===================================================== */
+
+.foodie-loading-section {
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  width: 100%;
+
+  margin-top: 42px;
+
+  opacity: 0;
+
+  animation:
+    foodieFadeIn 0.4s ease 0.6s forwards;
+}
+
+.foodie-loading-track {
+  position: relative;
+
+  width: 155px;
+  height: 3px;
+
+  overflow: hidden;
+
+  border-radius: 20px;
+
+  background:
+    rgba(255, 255, 255, 0.12);
+}
+
+.foodie-loading-progress {
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 0%;
+  height: 100%;
+
+  border-radius: inherit;
+
+  background: linear-gradient(
+    90deg,
+    #ea580c,
+    #facc15,
+    #fff2b0
+  );
+
+  box-shadow:
+    0 0 12px rgba(250, 204, 21, 0.8);
+
+  animation:
+    foodieLoadingProgress
+    2.8s
+    cubic-bezier(0.25, 0.5, 0.4, 1)
+    0.6s
+    forwards;
+}
+
+@keyframes foodieLoadingProgress {
+  0% {
+    width: 0%;
+  }
+
+  30% {
+    width: 35%;
+  }
+
+  70% {
+    width: 78%;
+  }
+
+  100% {
+    width: 100%;
+  }
+}
+
+.foodie-loading-text {
+  margin: 12px 0 0;
+
+  font-family: Arial, sans-serif;
+
+  font-size: 8px;
+
+  font-weight: 600;
+
+  letter-spacing: 2.2px;
+
+  color: rgba(255, 255, 255, 0.5);
+
+  animation:
+    foodieLoadingTextPulse 1.5s
+    ease-in-out infinite;
+}
+
+@keyframes foodieLoadingTextPulse {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   BOTTOM TAGLINE
+===================================================== */
+
+.foodie-splash-footer {
+  position: absolute;
+
+  left: 50%;
+  bottom: max(30px, env(safe-area-inset-bottom));
+
+  transform: translateX(-50%);
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  color: rgba(255, 255, 255, 0.35);
+
+  font-family: Arial, sans-serif;
+
+  font-size: 9px;
+
+  font-weight: 600;
+
+  letter-spacing: 2px;
+
+  white-space: nowrap;
+
+  opacity: 0;
+
+  animation:
+    foodieFadeIn 0.5s ease 1.6s forwards;
+}
+
+.foodie-splash-footer i {
+  display: block;
+
+  width: 4px;
+  height: 4px;
+
+  border-radius: 50%;
+
+  background: #facc15;
+}
+
+@keyframes foodieFadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   CINEMATIC WEBSITE REVEAL
+===================================================== */
+
+.foodie-exiting-circle {
+  pointer-events: none;
+
+  animation:
+    foodieCircularRevealExit 0.85s
+    cubic-bezier(0.76, 0, 0.24, 1)
+    forwards;
+}
+
+.foodie-exiting-circle
+.foodie-splash-content {
+  animation:
+    foodieContentExit 0.55s
+    ease-in-out forwards;
+}
+
+.foodie-exiting-circle
+.foodie-splash-footer {
+  opacity: 0;
+
+  animation: none;
+}
+
+@keyframes foodieContentExit {
+  0% {
+    opacity: 1;
+
+    transform: scale(1);
+  }
+
+  100% {
+    opacity: 0;
+
+    transform: scale(1.12);
+  }
+}
+
+@keyframes foodieCircularRevealExit {
+  0% {
+    clip-path: circle(150% at 50% 50%);
+
+    opacity: 1;
+  }
+
+  100% {
+    clip-path: circle(0% at 50% 50%);
+
+    opacity: 0;
+
+    visibility: hidden;
+  }
+}
+
+/* =====================================================
+   LARGE DESKTOP
+===================================================== */
+
+@media (min-width: 1440px) {
+  .foodie-wok-emblem {
+    width: 245px;
+    height: 185px;
+  }
+
+  .foodie-brand-name {
+    font-size: 112px;
+  }
+
+  .foodie-chilli-symbol {
+    width: 55px;
+    height: 76px;
+
+    right: -40px;
+  }
+}
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 768px) {
+  .foodie-wok-emblem {
+    width: 190px;
+    height: 145px;
+  }
+
+  .foodie-brand-name {
+    font-size: clamp(54px, 12vw, 90px);
+  }
+
+  .foodie-chilli-symbol {
+    width: 42px;
+    height: 58px;
+
+    top: -12px;
+    right: -28px;
+  }
+
+  .foodie-loading-section {
+    margin-top: 35px;
+  }
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 480px) {
+  .foodie-splash-stage {
+    padding: 20px;
+  }
+
+  .foodie-wok-emblem {
+    width: 165px;
+    height: 125px;
+
+    margin-bottom: 12px;
+  }
+
+  .foodie-brand-name {
+    font-size: clamp(44px, 12.5vw, 66px);
+
+    gap: 0;
+
+    letter-spacing: 0.01em;
+
+    text-shadow:
+      0 2px 0 #c8ad91,
+      0 4px 0 #7c4d37,
+      0 8px 18px rgba(0, 0, 0, 0.6);
+  }
+
+  .foodie-chilli-symbol {
+    width: 33px;
+    height: 47px;
+
+    top: -12px;
+    right: -23px;
+  }
+
+  .foodie-brand-divider {
+    width: 130px;
+
+    margin: 17px auto 12px;
+  }
+
+  .foodie-splash-subtitle {
+    font-size: 9px;
+
+    letter-spacing: 0.16em;
+  }
+
+  .foodie-loading-section {
+    margin-top: 30px;
+  }
+
+  .foodie-loading-track {
+    width: 125px;
+  }
+
+  .foodie-loading-text {
+    font-size: 7px;
+
+    letter-spacing: 1.5px;
+  }
+
+  .foodie-splash-footer {
+    bottom: max(
+      24px,
+      env(safe-area-inset-bottom)
+    );
+
+    font-size: 7px;
+
+    letter-spacing: 1.5px;
+
+    gap: 8px;
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE DEVICES
+===================================================== */
+
+@media (max-width: 350px) {
+  .foodie-brand-name {
+    font-size: 43px;
+  }
+
+  .foodie-chilli-symbol {
+    width: 28px;
+    height: 40px;
+
+    right: -19px;
+  }
+
+  .foodie-splash-subtitle {
+    font-size: 8px;
+
+    letter-spacing: 0.12em;
+  }
+}
+
+/* =====================================================
+   SHORT LANDSCAPE SCREENS
+===================================================== */
+
+@media (max-height: 500px) {
+  .foodie-wok-emblem {
+    width: 125px;
+    height: 95px;
+
+    margin-bottom: 4px;
+  }
+
+  .foodie-brand-name {
+    font-size: 54px;
+  }
+
+  .foodie-brand-divider {
+    margin: 12px auto 8px;
+  }
+
+  .foodie-loading-section {
+    margin-top: 18px;
+  }
+
+  .foodie-splash-footer {
+    display: none;
+  }
+}
+
+/* =====================================================
+   ACCESSIBILITY - REDUCED MOTION
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .foodie-splash-stage *,
+  .foodie-splash-stage *::before,
+  .foodie-splash-stage *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .foodie-splash-content,
+  .foodie-wok-emblem,
+  .foodie-brand-letter,
+  .foodie-chilli-symbol,
+  .foodie-brand-divider,
+  .foodie-type-char,
+  .foodie-loading-section,
+  .foodie-splash-footer {
+    opacity: 1 !important;
+  }
+
+  .foodie-loading-progress {
+    width: 100%;
+  }
+
+  .foodie-spark-particle {
+    display: none;
+  }
+
+  .foodie-exiting-circle {
+    opacity: 0 !important;
+
+    visibility: hidden !important;
+
+    pointer-events: none !important;
+  }
+}

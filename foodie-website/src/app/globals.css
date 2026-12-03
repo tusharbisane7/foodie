@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FAF8F5;
+  color: #1A1A1A;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display { font-family: 'Oswald', Impact, sans-serif; }
+.font-sans { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+
+@keyframes flamePulse {
+  0%, 100% { transform: scale(1) rotate(-2deg); filter: drop-shadow(0 0 18px rgba(249,115,22,0.8)); }
+  50% { transform: scale(1.1) rotate(3deg); filter: drop-shadow(0 0 32px rgba(250,204,21,0.95)); }
+}
+.animate-flame { animation: flamePulse 1.15s ease-in-out infinite; }
+
+@keyframes splashCircleWipe {
+  0% { clip-path: circle(150% at 50% 50%); opacity: 1; }
+  100% { clip-path: circle(0% at 50% 50%); opacity: 0; }
+}
+.splash-wiping { animation: splashCircleWipe 0.75s cubic-bezier(0.76, 0, 0.24, 1) forwards; }
+
+@keyframes haloGlow {
+  0%, 100% { transform: scale(1); opacity: 0.9; }
+  50% { transform: scale(1.06); opacity: 1; }
+}
+.animate-halo { animation: haloGlow 2.1s ease-in-out infinite; }
+
+@keyframes steamWisp {
+  0% { transform: translateY(10px) scaleX(0.9); opacity: 0; }
+  35% { opacity: 0.7; }
+  100% { transform: translateY(-42px) scaleX(1.25); opacity: 0; }
+}
+.steam-1 { animation: steamWisp 2.3s ease-out infinite; }
+.steam-2 { animation: steamWisp 2.3s ease-out 0.75s infinite; }
+.steam-3 { animation: steamWisp 2.3s ease-out 1.4s infinite; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+@keyframes calloutPop {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.75); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+.animate-callout { animation: calloutPop 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@keyframes plateBounce {
+  0% { transform: translate(-50%, -50%) scale(0.2) rotate(-14deg); opacity: 0; }
+  70% { transform: translate(-50%, -50%) scale(1.09) rotate(3deg); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+}
+.animate-plate-drop { animation: plateBounce 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spinSlow 24s linear infinite; }
+
+@keyframes marqueeScroll {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+
+/* 3D Responsive Menu Book Animations */
+.book-stage { perspective: 2200px; }
+.preserve-3d { transform-style: preserve-3d; }
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@keyframes coverSwingOpen {
+  0% { transform: rotateY(0deg); opacity: 1; }
+  75% { opacity: 1; }
+  100% { transform: rotateY(-145deg); opacity: 0; }
+}
+.animate-cover-open {
+  transform-origin: left center;
+  animation: coverSwingOpen 0.65s cubic-bezier(0.64, 0.04, 0.35, 1) forwards;
+}
+
+@keyframes leafFlipNext {
+  0% { transform: rotateY(0deg); box-shadow: -6px 0 20px rgba(0,0,0,0.08); }
+  50% { box-shadow: -28px 0 45px rgba(0,0,0,0.32); }
+  100% { transform: rotateY(-180deg); box-shadow: 6px 0 20px rgba(0,0,0,0.08); }
+}
+.animate-leaf-next {
+  transform-origin: left center;
+  animation: leafFlipNext 0.65s cubic-bezier(0.64, 0.04, 0.35, 1) forwards;
+}
+
+@keyframes leafFlipPrev {
+  0% { transform: rotateY(0deg); box-shadow: 6px 0 20px rgba(0,0,0,0.08); }
+  50% { box-shadow: 28px 0 45px rgba(0,0,0,0.32); }
+  100% { transform: rotateY(180deg); box-shadow: -6px 0 20px rgba(0,0,0,0.08); }
+}
+.animate-leaf-prev {
+  transform-origin: right center;
+  animation: leafFlipPrev 0.65s cubic-bezier(0.64, 0.04, 0.35, 1) forwards;
+}
+
+@keyframes mobilePageIn {
+  0% { opacity: 0; transform: rotateY(-18deg) scale(0.97); }
+  100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+}
+.animate-mobile-page {
+  transform-origin: left center;
+  animation: mobilePageIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.page-curl-corner {
+  background: linear-gradient(225deg, #e5dcc8 45%, #c8102e 48%, #fffdf8 55%);
+  box-shadow: -3px 3px 10px rgba(0, 0, 0, 0.18);
+}

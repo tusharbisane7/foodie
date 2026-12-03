@@ -1,0 +1,2757 @@
+
+/* =====================================================
+   FOODIE — PREMIUM 3D TABLE STUDIO
+===================================================== */
+
+.table3d-section {
+  --table-red: #c8102e;
+  --table-red-dark: #a30d24;
+  --table-yellow: #facc15;
+  --table-text: #281c18;
+  --table-muted: #887a6f;
+  --table-border: #e9e1d7;
+  --table-cream: #faf8f3;
+
+  position: relative;
+
+  padding: 100px 24px;
+
+  background:
+    radial-gradient(
+      circle at 10% 15%,
+      rgba(200, 16, 46, 0.035),
+      transparent 35%
+    ),
+    #faf8f3;
+
+  color: var(--table-text);
+
+  scroll-margin-top: 90px;
+}
+
+.table3d-section *,
+.table3d-section *::before,
+.table3d-section *::after {
+  box-sizing: border-box;
+}
+
+.table3d-section button,
+.table3d-section input {
+  font-family: inherit;
+}
+
+.table3d-section button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.table3d-section button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.table3d-section button:focus-visible {
+  outline: 2px solid #c8102e;
+  outline-offset: 4px;
+}
+
+.table3d-container {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+}
+
+/* =====================================================
+   SECTION HEADING
+===================================================== */
+
+.table3d-heading {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.table3d-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  color: #c8102e;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 2.5px;
+}
+
+.table3d-heading h2 {
+  margin: 14px 0;
+
+  font-family:
+    var(--font-oswald, Impact),
+    sans-serif;
+
+  font-size: clamp(38px, 5.5vw, 76px);
+  font-weight: 900;
+
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+}
+
+.table3d-heading h2 em {
+  color: #c8102e;
+  font-style: normal;
+}
+
+.table3d-heading p {
+  max-width: 580px;
+  margin: 15px auto 0;
+
+  color: #887a6f;
+
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* =====================================================
+   MAIN THREE COLUMN LAYOUT
+===================================================== */
+
+.table3d-main-grid {
+  display: grid;
+
+  grid-template-columns:
+    minmax(245px, 0.9fr)
+    minmax(0, 1.7fr)
+    minmax(245px, 0.85fr);
+
+  align-items: start;
+
+  gap: 20px;
+}
+
+.table3d-menu-panel,
+.table3d-studio-panel,
+.table3d-receipt {
+  min-width: 0;
+
+  border: 1px solid #e9e1d7;
+  border-radius: 23px;
+
+  background: #ffffff;
+
+  box-shadow:
+    0 10px 35px rgba(62, 39, 24, 0.06);
+}
+
+/* =====================================================
+   MENU PANEL
+===================================================== */
+
+.table3d-menu-panel {
+  padding: 20px;
+}
+
+.table3d-small-label {
+  display: block;
+
+  color: #c8102e;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 1.7px;
+}
+
+.table3d-panel-heading h3,
+.table3d-studio-header h3 {
+  margin: 7px 0 0;
+
+  font-size: 21px;
+  font-weight: 800;
+
+  letter-spacing: -0.7px;
+}
+
+.table3d-panel-heading p {
+  margin: 8px 0 0;
+
+  color: #887a6f;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   SEARCH FIELD
+===================================================== */
+
+.table3d-search {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  min-height: 44px;
+
+  margin: 20px 0 15px;
+  padding: 0 12px;
+
+  border: 1px solid #e9e1d7;
+  border-radius: 11px;
+
+  background: #fcfaf7;
+
+  color: #9d8b7c;
+
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.table3d-search:focus-within {
+  border-color: #c8102e;
+
+  box-shadow:
+    0 0 0 3px rgba(200, 16, 46, 0.07);
+}
+
+.table3d-search input {
+  width: 100%;
+  min-width: 0;
+
+  padding: 12px 0;
+
+  border: 0;
+  outline: none;
+
+  background: transparent;
+
+  color: #281c18;
+
+  font-size: 12px;
+}
+
+.table3d-search button {
+  display: flex;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #887a6f;
+}
+
+.table3d-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+/* =====================================================
+   CATEGORY CAROUSEL
+===================================================== */
+
+.table3d-categories {
+  display: flex;
+
+  gap: 12px;
+
+  padding: 5px 2px 15px;
+
+  overflow-x: auto;
+
+  scrollbar-width: none;
+
+  scroll-snap-type: x mandatory;
+}
+
+.table3d-categories::-webkit-scrollbar {
+  display: none;
+}
+
+.table3d-category {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  flex: 0 0 60px;
+
+  gap: 7px;
+
+  padding: 4px 0 10px;
+
+  border: none;
+
+  background: transparent;
+
+  color: #887a6f;
+
+  scroll-snap-align: start;
+}
+
+.table3d-category-image,
+.table3d-all-category {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  border: 2px solid transparent;
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  background: #f5eee5;
+
+  color: #c8102e;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.table3d-category small {
+  font-size: 9px;
+  font-weight: 700;
+
+  white-space: nowrap;
+}
+
+.table3d-category.is-active {
+  color: #c8102e;
+}
+
+.table3d-category.is-active
+.table3d-category-image,
+
+.table3d-category.is-active
+.table3d-all-category {
+  border-color: #c8102e;
+
+  transform: scale(1.08);
+
+  box-shadow:
+    0 4px 12px rgba(200, 16, 46, 0.15);
+}
+
+.table3d-category.is-active::after {
+  content: '';
+
+  position: absolute;
+
+  bottom: 0;
+  left: 15%;
+  right: 15%;
+
+  height: 3px;
+
+  border-radius: 5px;
+
+  background: #c8102e;
+}
+
+/* =====================================================
+   MENU LIST
+===================================================== */
+
+.table3d-menu-list {
+  display: flex;
+  flex-direction: column;
+
+  gap: 10px;
+
+  max-height: 490px;
+
+  padding: 4px 3px 10px;
+
+  overflow-y: auto;
+}
+
+/* =====================================================
+   DRAGGABLE FOOD CARD
+===================================================== */
+
+.table3d-dish-card {
+  display: flex;
+  align-items: center;
+
+  gap: 9px;
+
+  min-width: 0;
+
+  padding: 11px 8px;
+
+  border: 1px solid #e9e1d7;
+  border-radius: 13px;
+
+  background: #ffffff;
+
+  cursor: grab;
+  user-select: none;
+
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.table3d-dish-card:hover {
+  border-color: rgba(200, 16, 46, 0.45);
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 7px 16px rgba(62, 39, 24, 0.08);
+}
+
+.table3d-dish-card.is-dragging {
+  opacity: 0.55;
+
+  transform: scale(0.96);
+
+  border-color: #c8102e;
+
+  cursor: grabbing;
+}
+
+.table3d-grip {
+  flex-shrink: 0;
+  color: #c7b9ac;
+}
+
+.table3d-dish-photo {
+  position: relative;
+
+  width: 55px;
+  height: 55px;
+
+  flex-shrink: 0;
+}
+
+.table3d-menu-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  border: 2px solid #f4ede3;
+
+  box-shadow:
+    0 3px 7px rgba(0, 0, 0, 0.09);
+}
+
+.table3d-menu-qty {
+  position: absolute;
+
+  top: -5px;
+  right: -4px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 19px;
+  height: 19px;
+
+  padding: 2px 4px;
+
+  border: 2px solid #ffffff;
+  border-radius: 20px;
+
+  background: #c8102e;
+
+  color: #ffffff;
+
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.table3d-dish-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.table3d-dish-details h4 {
+  margin: 0;
+
+  color: #281c18;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  line-height: 1.4;
+}
+
+.table3d-dish-details p {
+  display: -webkit-box;
+
+  margin: 4px 0;
+
+  overflow: hidden;
+
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+  color: #887a6f;
+
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+.table3d-dish-details strong {
+  color: #c8102e;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.table3d-add-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 32px;
+  height: 32px;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #c8102e;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 4px 10px rgba(200, 16, 46, 0.17);
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.table3d-add-button:hover {
+  background: #a30d24;
+
+  transform: scale(1.08);
+}
+
+.table3d-add-button:active {
+  transform: scale(0.9);
+}
+
+.table3d-no-results {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 35px 10px;
+
+  color: #887a6f;
+
+  font-size: 12px;
+}
+
+/* =====================================================
+   STUDIO PANEL
+===================================================== */
+
+.table3d-studio-panel {
+  padding: 20px;
+
+  overflow: hidden;
+}
+
+.table3d-studio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.table3d-live-status {
+  display: inline-flex;
+  align-items: center;
+
+  gap: 6px;
+
+  color: #4d7c0f;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 0.8px;
+}
+
+.table3d-live-status i {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: #84cc16;
+
+  animation:
+    table3dLivePulse 2s infinite;
+}
+
+@keyframes table3dLivePulse {
+  0%, 100% {
+    box-shadow:
+      0 0 0 0 rgba(132, 204, 22, 0.3);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 6px rgba(132, 204, 22, 0);
+  }
+}
+
+/* =====================================================
+   3D / TOP VIEW SWITCH
+===================================================== */
+
+.table3d-view-switch {
+  display: flex;
+
+  width: fit-content;
+
+  gap: 4px;
+
+  margin: 20px auto 14px;
+  padding: 4px;
+
+  border: 1px solid #e9e1d7;
+  border-radius: 12px;
+
+  background: #f5f1eb;
+}
+
+.table3d-view-switch button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 9px 15px;
+
+  border: none;
+  border-radius: 8px;
+
+  background: transparent;
+
+  color: #887a6f;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  transition: all 0.25s ease;
+}
+
+.table3d-view-switch button.is-active {
+  background: #ffffff;
+
+  color: #c8102e;
+
+  box-shadow:
+    0 2px 7px rgba(0, 0, 0, 0.08);
+}
+
+/* =====================================================
+   REALISTIC RESTAURANT VIEWPORT
+===================================================== */
+
+.table3d-viewport {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 380px;
+
+  aspect-ratio: 1 / 1.08;
+
+  border: 1px solid #e7ded1;
+  border-radius: 18px;
+
+  background:
+    radial-gradient(
+      ellipse at 35% 15%,
+      #fffdf7,
+      #eee5d7 55%,
+      #d9cbb7
+    );
+
+  perspective: 1400px;
+
+  overflow: hidden;
+
+  isolation: isolate;
+}
+
+.table3d-floor {
+  position: absolute;
+
+  inset: 0;
+
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0,
+      transparent 69px,
+      rgba(132, 104, 74, 0.12) 70px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0,
+      transparent 69px,
+      rgba(132, 104, 74, 0.12) 70px
+    );
+
+  background-size: 70px 70px;
+
+  opacity: 0.6;
+
+  pointer-events: none;
+
+  mask-image:
+    radial-gradient(
+      ellipse,
+      #000,
+      transparent 95%
+    );
+}
+
+.table3d-ambient-shadow {
+  position: absolute;
+
+  left: 15%;
+  right: 15%;
+  bottom: 8%;
+
+  height: 20%;
+
+  border-radius: 50%;
+
+  background: rgba(48, 27, 13, 0.28);
+
+  filter: blur(25px);
+
+  pointer-events: none;
+}
+
+/* =====================================================
+   CAMERA BUTTONS
+===================================================== */
+
+.table3d-camera-controls {
+  position: absolute;
+
+  top: 12px;
+  right: 12px;
+
+  z-index: 20;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 6px;
+}
+
+.table3d-camera-controls button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 34px;
+  height: 34px;
+
+  padding: 0;
+
+  border: 1px solid #e4d9ca;
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.94);
+
+  color: #795a42;
+
+  box-shadow:
+    0 3px 10px rgba(62, 39, 24, 0.07);
+
+  transition: all 0.25s ease;
+}
+
+.table3d-camera-controls button:hover:not(:disabled) {
+  border-color: #c8102e;
+
+  color: #c8102e;
+
+  transform: translateY(-2px);
+}
+
+.table3d-zoom-indicator {
+  position: absolute;
+
+  bottom: 12px;
+  right: 12px;
+
+  padding: 5px 9px;
+
+  border: 1px solid #e4d9ca;
+  border-radius: 7px;
+
+  background: rgba(255, 255, 255, 0.8);
+
+  color: #887a6f;
+
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* =====================================================
+   3D SCENE & CAMERA TRANSFORM
+===================================================== */
+
+.table3d-zoom-wrapper {
+  position: relative;
+
+  width: 72%;
+
+  aspect-ratio: 1;
+
+  transform-style: preserve-3d;
+
+  transform:
+    scale(var(--scene-zoom, 1));
+
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.table3d-scene {
+  --rotate-x: 30deg;
+  --rotate-y: 0deg;
+
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  transform-style: preserve-3d;
+
+  transform:
+    rotateX(var(--rotate-x))
+    rotateY(var(--rotate-y));
+
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.table3d-scene.is-top-view {
+  transform: rotateX(0deg) rotateY(0deg);
+}
+
+/* Flatten camera during drag for accurate coordinates. */
+
+.table3d-scene.table3d-drag-camera {
+  transform: rotateX(0deg) rotateY(0deg);
+
+  transition: none;
+}
+
+/* =====================================================
+   RESTAURANT CHAIRS
+===================================================== */
+
+.table3d-chair-position {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 25%;
+  height: 30%;
+
+  transform-style: preserve-3d;
+
+  transform:
+    translate(-50%, -50%)
+    rotate(var(--chair-angle))
+    translateY(-195%)
+    translateZ(-25px);
+
+  pointer-events: none;
+}
+
+.table3d-chair {
+  position: relative;
+
+  width: 100%;
+  height: 100%;
+
+  transform-style: preserve-3d;
+}
+
+.table3d-chair-seat {
+  position: absolute;
+
+  inset: 10% 7% 8%;
+
+  border: 2px solid #70472b;
+  border-radius: 23%;
+
+  background:
+    radial-gradient(
+      ellipse at 30% 25%,
+      #d24c5c,
+      #a42036 60%,
+      #761425
+    );
+
+  box-shadow:
+    0 6px 0 #63321f,
+    0 12px 15px rgba(49, 23, 12, 0.22),
+    inset 0 2px 5px rgba(255, 255, 255, 0.2),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.table3d-chair-seat::after {
+  content: '';
+
+  position: absolute;
+
+  inset: 6px;
+
+  border: 1px dashed rgba(255, 255, 255, 0.22);
+  border-radius: 20%;
+}
+
+.table3d-chair-back {
+  position: absolute;
+
+  top: -4%;
+  left: 0;
+  right: 0;
+
+  height: 25%;
+
+  border: 3px solid #74492b;
+  border-radius: 45% 45% 20% 20%;
+
+  background:
+    linear-gradient(
+      180deg,
+      #c43b4c,
+      #86172a
+    );
+
+  box-shadow:
+    0 4px 0 #4b2c17,
+    inset 0 2px 4px rgba(255, 255, 255, 0.15);
+
+  transform:
+    translateZ(18px)
+    rotateX(-25deg);
+}
+
+.table3d-chair-frame {
+  position: absolute;
+
+  inset: 3%;
+
+  border: 4px solid #805331;
+  border-radius: 24%;
+
+  transform: translateZ(-5px);
+
+  box-shadow:
+    0 5px 0 #50301c;
+}
+
+/* =====================================================
+   TABLE PEDESTAL & BASE
+===================================================== */
+
+.table3d-table-foot {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 40%;
+  height: 40%;
+
+  border: 3px solid #694023;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse at 30% 20%,
+      #a77b50,
+      #684326 55%,
+      #3c2415
+    );
+
+  transform:
+    translate(-50%, -50%)
+    translateZ(-85px);
+
+  box-shadow:
+    0 7px 0 #352012,
+    0 12px 25px rgba(40, 21, 9, 0.3);
+}
+
+.table3d-table-column {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 23%;
+  height: 23%;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      90deg,
+      #4c2b16,
+      #ac7947 45%,
+      #57341c
+    );
+
+  transform:
+    translate(-50%, -50%)
+    translateZ(-40px);
+
+  box-shadow:
+    0 0 0 2px #684225,
+    0 0 20px rgba(0, 0, 0, 0.25);
+}
+
+/* =====================================================
+   THICK HARDWOOD TABLE EDGE
+===================================================== */
+
+.table3d-table-depth {
+  position: absolute;
+
+  inset: 0;
+
+  border: 2px solid #60381c;
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      120deg,
+      #986338,
+      #61391d 60%,
+      #3d2311
+    );
+
+  transform: translateZ(-12px);
+
+  box-shadow:
+    0 8px 0 #4b2b16,
+    0 15px 0 #39200f,
+    0 24px 30px rgba(39, 19, 7, 0.3);
+}
+
+/* =====================================================
+   REALISTIC HARDWOOD TABLETOP
+===================================================== */
+
+.table3d-wood-surface {
+  position: absolute;
+
+  inset: 0;
+
+  border: 3px solid #754923;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse at 28% 20%,
+      rgba(255, 238, 198, 0.48),
+      transparent 52%
+    ),
+    linear-gradient(
+      135deg,
+      #d8ae78 0%,
+      #c3935c 28%,
+      #ae7847 57%,
+      #8b552d 100%
+    );
+
+  transform-style: preserve-3d;
+
+  box-shadow:
+    0 4px 0 #87552c,
+    0 9px 0 #704322,
+    0 15px 0 #56321a,
+    inset 0 3px 8px rgba(255, 238, 205, 0.5),
+    inset 0 -6px 12px rgba(62, 28, 8, 0.3);
+
+  transition:
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+/* =====================================================
+   NATURAL WOOD GRAIN TEXTURE
+===================================================== */
+
+.table3d-wood-grain {
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: 50%;
+
+  overflow: hidden;
+
+  pointer-events: none;
+
+  background-image:
+    repeating-linear-gradient(
+      4deg,
+      transparent 0px,
+      rgba(78, 39, 12, 0.12) 1px,
+      transparent 2px,
+      transparent 7px,
+      rgba(255, 220, 165, 0.15) 8px,
+      transparent 10px
+    ),
+    repeating-linear-gradient(
+      91deg,
+      transparent 0%,
+      transparent 23%,
+      rgba(78, 39, 12, 0.18) 23.2%,
+      transparent 23.5%,
+      transparent 49%
+    );
+
+  opacity: 0.75;
+
+  mix-blend-mode: multiply;
+}
+
+.table3d-wood-grain::after {
+  content: '';
+
+  position: absolute;
+
+  inset: 0;
+
+  border-radius: 50%;
+
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='wood'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .28' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23wood)' opacity='.25'/%3E%3C/svg%3E");
+
+  mix-blend-mode: multiply;
+
+  opacity: 0.4;
+}
+
+/* =====================================================
+   BEVELED TABLE RIM
+===================================================== */
+
+.table3d-table-bevel {
+  position: absolute;
+
+  inset: 2.5%;
+
+  border: 1px solid rgba(255, 234, 196, 0.5);
+  border-radius: 50%;
+
+  box-shadow:
+    0 0 0 2px rgba(99, 53, 21, 0.23),
+    inset 0 1px 3px rgba(255, 255, 255, 0.15);
+
+  pointer-events: none;
+}
+
+/* =====================================================
+   CENTRAL LAZY SUSAN
+===================================================== */
+
+.table3d-lazy-susan {
+  position: absolute;
+
+  top: 50%;
+  left: 50%;
+
+  width: 73%;
+  height: 73%;
+
+  border: 2px solid #996637;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      ellipse at 30% 25%,
+      rgba(242, 206, 151, 0.65),
+      rgba(158, 101, 49, 0.25)
+    );
+
+  box-shadow:
+    0 4px 0 rgba(88, 45, 17, 0.55),
+    0 7px 12px rgba(65, 31, 8, 0.2),
+    inset 0 2px 5px rgba(255, 240, 206, 0.45);
+
+  transform:
+    translate(-50%, -50%)
+    translateZ(2px);
+
+  pointer-events: none;
+}
+
+.table3d-lazy-susan::after {
+  content: '';
+
+  position: absolute;
+
+  inset: 5px;
+
+  border: 1px solid rgba(255, 238, 200, 0.25);
+  border-radius: 50%;
+}
+
+/* =====================================================
+   EMPTY TABLE PLACEHOLDER
+===================================================== */
+
+.table3d-empty-table {
+  position: absolute;
+
+  inset: 15%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 9px;
+
+  color: #634021;
+
+  text-align: center;
+
+  pointer-events: none;
+
+  transform: translateZ(5px);
+}
+
+.table3d-empty-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+
+  border: 1px solid rgba(99, 64, 33, 0.2);
+  border-radius: 50%;
+
+  background: rgba(255, 246, 226, 0.2);
+}
+
+.table3d-empty-table strong {
+  font-size: 14px;
+  font-weight: 900;
+
+  letter-spacing: 2px;
+}
+
+.table3d-empty-table small {
+  font-size: 10px;
+}
+
+.table3d-empty-hint {
+  padding: 6px 10px;
+
+  border: 1px dashed rgba(99, 64, 33, 0.45);
+  border-radius: 20px;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 1.2px;
+}
+
+/* =====================================================
+   INDIVIDUAL FOOD PLATE
+===================================================== */
+
+.table3d-food-plate {
+  position: absolute;
+
+  z-index: 5;
+
+  aspect-ratio: 1;
+
+  transform:
+    translate(-50%, -50%)
+    translateZ(8px);
+
+  transform-style: preserve-3d;
+
+  cursor: grab;
+
+  transition:
+    left 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.3s ease;
+}
+
+.table3d-food-plate:active {
+  cursor: grabbing;
+}
+
+.table3d-food-plate:hover,
+.table3d-food-plate.is-selected {
+  z-index: 15;
+
+  transform:
+    translate(-50%, -50%)
+    translateZ(20px)
+    scale(1.04);
+}
+
+/* =====================================================
+   PLATE DROP ANIMATION
+===================================================== */
+
+.table3d-plate-button {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  padding: 0;
+
+  border: none;
+  border-radius: 50%;
+
+  background: transparent;
+
+  cursor: inherit;
+
+  transform-style: preserve-3d;
+
+  animation:
+    table3dPlateServe
+    0.6s
+    cubic-bezier(0.22, 1, 0.36, 1)
+    var(--plate-delay, 0ms)
+    both;
+}
+
+@keyframes table3dPlateServe {
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(-30px)
+      translateZ(65px)
+      scale(0.75);
+  }
+
+  70% {
+    opacity: 1;
+
+    transform:
+      translateY(2px)
+      translateZ(0)
+      scale(1.06);
+  }
+
+  100% {
+    opacity: 1;
+
+    transform:
+      translateY(0)
+      translateZ(0)
+      scale(1);
+  }
+}
+
+/* =====================================================
+   PLATE CONTACT SHADOW
+===================================================== */
+
+.table3d-plate-shadow {
+  position: absolute;
+
+  inset: 6% -3% -8%;
+
+  border-radius: 50%;
+
+  background: rgba(48, 23, 8, 0.35);
+
+  filter: blur(5px);
+
+  transform: translateZ(-3px);
+
+  pointer-events: none;
+}
+
+/* =====================================================
+   REALISTIC CERAMIC PORCELAIN
+===================================================== */
+
+.table3d-porcelain {
+  position: absolute;
+
+  inset: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 11%;
+
+  border: 1px solid #d6d1c7;
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      #dcd8cf 0%,
+      #eeeae2 63%,
+      #cfc9bd 66%,
+      #fffefb 72%,
+      #ffffff 85%,
+      #f5f1e9 95%,
+      #d7d1c7 100%
+    );
+
+  box-shadow:
+    0 3px 0 #bfb8ac,
+    0 5px 0 #a9a194,
+    0 8px 12px rgba(48, 23, 8, 0.3),
+    inset 0 2px 3px rgba(255, 255, 255, 0.95);
+
+  transition:
+    box-shadow 0.25s ease;
+}
+
+.table3d-porcelain::before {
+  content: '';
+
+  position: absolute;
+
+  inset: 5%;
+
+  border: 1px solid rgba(182, 153, 100, 0.5);
+  border-radius: 50%;
+
+  pointer-events: none;
+}
+
+.table3d-porcelain-inner {
+  position: relative;
+
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border: 1px solid rgba(130, 113, 86, 0.12);
+  border-radius: 50%;
+
+  background: #f8f6f0;
+
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.12);
+
+  overflow: hidden;
+}
+
+/* =====================================================
+   FOOD IMAGE MATERIAL
+===================================================== */
+
+.table3d-food-image {
+  display: block;
+
+  width: 100%;
+  height: 100%;
+
+  border-radius: 50%;
+
+  object-fit: cover;
+
+  filter:
+    saturate(1.08)
+    contrast(1.04)
+    brightness(1.02);
+
+  user-select: none;
+
+  -webkit-user-drag: none;
+}
+
+.table3d-food-plate.is-selected
+.table3d-porcelain {
+  box-shadow:
+    0 3px 0 #bfb8ac,
+    0 5px 0 #a9a194,
+    0 0 0 3px rgba(200, 16, 46, 0.75),
+    0 8px 16px rgba(48, 23, 8, 0.3);
+}
+
+/* =====================================================
+   REALISTIC RISING STEAM
+===================================================== */
+
+.table3d-steam-container {
+  position: absolute;
+
+  z-index: 8;
+
+  top: -25%;
+  left: 15%;
+
+  width: 70%;
+  height: 65%;
+
+  pointer-events: none;
+
+  transform: translateZ(10px);
+}
+
+.table3d-steam-wisp {
+  position: absolute;
+
+  bottom: 0;
+
+  width: 26%;
+  height: 100%;
+
+  color: rgba(255, 255, 255, 0.85);
+
+  filter: blur(1.3px);
+
+  opacity: 0;
+
+  animation:
+    table3dSteamRise
+    3.3s
+    ease-out
+    var(--steam-delay, 0s)
+    infinite;
+}
+
+.steam-wisp-0 {
+  left: 8%;
+}
+
+.steam-wisp-1 {
+  left: 36%;
+
+  animation-duration: 3.9s;
+}
+
+.steam-wisp-2 {
+  left: 65%;
+
+  animation-duration: 3.5s;
+}
+
+@keyframes table3dSteamRise {
+  0% {
+    opacity: 0;
+
+    transform:
+      translateY(15%)
+      scale(0.7);
+  }
+
+  25% {
+    opacity: 0.65;
+  }
+
+  60% {
+    opacity: 0.35;
+  }
+
+  100% {
+    opacity: 0;
+
+    transform:
+      translateY(-65%)
+      translateX(15%)
+      scale(1.35);
+  }
+}
+
+/* =====================================================
+   PLATE TOOLTIP
+===================================================== */
+
+.table3d-plate-tooltip {
+  position: absolute;
+
+  z-index: 30;
+
+  bottom: calc(100% + 7px);
+  left: 50%;
+
+  max-width: 160px;
+
+  padding: 6px 10px;
+
+  border-radius: 7px;
+
+  background: #281c18;
+
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  text-align: center;
+
+  white-space: nowrap;
+
+  transform:
+    translateX(-50%)
+    translateZ(10px);
+
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.18);
+
+  pointer-events: none;
+}
+
+.table3d-remove-plate {
+  position: absolute;
+
+  z-index: 40;
+
+  top: -5px;
+  right: -5px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 22px;
+  height: 22px;
+
+  padding: 0;
+
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+
+  background: #c8102e;
+
+  color: #ffffff;
+
+  box-shadow:
+    0 3px 7px rgba(0, 0, 0, 0.2);
+}
+
+/* =====================================================
+   DRAG AND DROP HIGHLIGHT
+===================================================== */
+
+.table3d-wood-surface.is-drag-over {
+  border-color: #84cc16;
+
+  box-shadow:
+    0 4px 0 #87552c,
+    0 9px 0 #704322,
+    0 15px 0 #56321a,
+    0 0 0 5px rgba(132, 204, 22, 0.25),
+    0 0 25px rgba(132, 204, 22, 0.3);
+}
+
+.table3d-drop-outline {
+  position: absolute;
+
+  z-index: 25;
+
+  inset: 3%;
+
+  border: 2px dashed #84cc16;
+  border-radius: 50%;
+
+  pointer-events: none;
+
+  animation:
+    table3dDropPulse 1.4s ease-in-out infinite;
+}
+
+.table3d-drop-outline > span {
+  position: absolute;
+
+  bottom: 7%;
+  left: 50%;
+
+  display: flex;
+  align-items: center;
+
+  gap: 5px;
+
+  padding: 7px 12px;
+
+  border-radius: 20px;
+
+  background: #ecfccb;
+
+  color: #365314;
+
+  font-size: 9px;
+  font-weight: 900;
+
+  letter-spacing: 1px;
+
+  white-space: nowrap;
+
+  transform: translateX(-50%);
+}
+
+@keyframes table3dDropPulse {
+  0%, 100% {
+    opacity: 0.65;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+/* =====================================================
+   STUDIO FOOTER
+===================================================== */
+
+.table3d-studio-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-top: 17px;
+}
+
+.table3d-plate-counter {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+}
+
+.table3d-counter-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 41px;
+  height: 41px;
+
+  flex-shrink: 0;
+
+  border-radius: 11px;
+
+  background: #fce8ec;
+
+  color: #c8102e;
+}
+
+.table3d-plate-counter > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.table3d-plate-counter strong {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.table3d-plate-counter small {
+  color: #887a6f;
+
+  font-size: 10px;
+}
+
+.table3d-arrange-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  padding: 10px 12px;
+
+  border: 1px solid #e7dcd0;
+  border-radius: 9px;
+
+  background: #faf7f2;
+
+  color: #795a42;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  transition: all 0.25s ease;
+}
+
+.table3d-arrange-button:hover:not(:disabled) {
+  border-color: #c8102e;
+
+  color: #c8102e;
+
+  transform: translateY(-2px);
+}
+
+.table3d-arrange-button:hover:not(:disabled) svg {
+  transform: rotate(-90deg);
+
+  transition: transform 0.35s ease;
+}
+
+.table3d-instructions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  margin-top: 17px;
+  padding-top: 13px;
+
+  border-top: 1px solid #eee7df;
+
+  color: #887a6f;
+
+  font-size: 10px;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+.table3d-instructions svg {
+  flex-shrink: 0;
+}
+
+.table3d-capacity-notice {
+  margin: 12px 0 0;
+
+  padding: 9px 12px;
+
+  border: 1px solid #e7d7bb;
+  border-radius: 8px;
+
+  background: #fff9e9;
+
+  color: #856b36;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   ORDER RECEIPT
+===================================================== */
+
+.table3d-receipt {
+  position: sticky;
+
+  top: 100px;
+
+  overflow: hidden;
+}
+
+.table3d-receipt-header {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 19px 15px;
+
+  background:
+    linear-gradient(
+      120deg,
+      #c8102e,
+      #a90d27
+    );
+
+  color: #ffffff;
+}
+
+.table3d-receipt-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 41px;
+  height: 41px;
+
+  flex-shrink: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 11px;
+
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.table3d-receipt-header > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.table3d-receipt-header small {
+  color: #facc15;
+
+  font-size: 8px;
+  font-weight: 800;
+
+  letter-spacing: 1.5px;
+}
+
+.table3d-receipt-header h3 {
+  margin: 5px 0 0;
+
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.table3d-receipt-count {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 27px;
+  height: 27px;
+
+  padding: 4px;
+
+  border-radius: 50%;
+
+  background: #facc15;
+
+  color: #281c18;
+
+  font-size: 12px;
+  font-weight: 900;
+}
+
+.table3d-receipt-body {
+  padding: 18px;
+}
+
+.table3d-receipt-items {
+  display: flex;
+  flex-direction: column;
+
+  gap: 13px;
+
+  max-height: 340px;
+
+  padding-right: 3px;
+
+  overflow-y: auto;
+}
+
+/* =====================================================
+   EMPTY CART
+===================================================== */
+
+.table3d-empty-cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  gap: 10px;
+
+  padding: 30px 5px;
+
+  color: #b9a99a;
+
+  text-align: center;
+}
+
+.table3d-empty-cart strong {
+  color: #887a6f;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.table3d-empty-cart p {
+  margin: 0;
+
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* =====================================================
+   RECEIPT FOOD ITEMS
+===================================================== */
+
+.table3d-receipt-item {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 10px;
+
+  padding-bottom: 13px;
+
+  border-bottom: 1px solid #eee7df;
+
+  animation:
+    table3dReceiptEnter 0.35s ease both;
+}
+
+@keyframes table3dReceiptEnter {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.table3d-receipt-image {
+  width: 45px;
+  height: 45px;
+
+  flex-shrink: 0;
+
+  border-radius: 10px;
+
+  object-fit: cover;
+}
+
+.table3d-receipt-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.table3d-receipt-details h4 {
+  margin: 0 0 5px;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  line-height: 1.4;
+}
+
+.table3d-receipt-details strong {
+  color: #c8102e;
+
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* =====================================================
+   QUANTITY CONTROLS
+===================================================== */
+
+.table3d-quantity {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  width: fit-content;
+
+  margin-top: 8px;
+  padding: 3px;
+
+  border: 1px solid #e9e1d7;
+  border-radius: 8px;
+
+  background: #faf8f3;
+}
+
+.table3d-quantity button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 24px;
+  height: 24px;
+
+  padding: 0;
+
+  border: 1px solid #eee7df;
+  border-radius: 5px;
+
+  background: #ffffff;
+
+  color: #c8102e;
+
+  transition: all 0.2s ease;
+}
+
+.table3d-quantity button:hover {
+  border-color: #c8102e;
+
+  background: #c8102e;
+
+  color: #ffffff;
+}
+
+.table3d-quantity span {
+  min-width: 12px;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  text-align: center;
+}
+
+/* =====================================================
+   BILL SUMMARY
+===================================================== */
+
+.table3d-bill {
+  display: flex;
+  flex-direction: column;
+
+  gap: 12px;
+
+  margin-top: 20px;
+}
+
+.table3d-bill-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  color: #887a6f;
+
+  font-size: 12px;
+}
+
+.table3d-bill-row strong {
+  color: #281c18;
+
+  font-weight: 700;
+}
+
+.table3d-bill-total {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-top: 4px;
+  padding-top: 15px;
+
+  border-top: 1px dashed #d8c9b8;
+
+  font-size: 17px;
+  font-weight: 900;
+}
+
+.table3d-bill-total strong {
+  color: #c8102e;
+
+  font-size: 23px;
+  font-weight: 900;
+}
+
+/* =====================================================
+   BOOK TABLE BUTTON
+===================================================== */
+
+.table3d-book-button {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 10px;
+
+  width: 100%;
+  min-height: 48px;
+
+  margin-top: 20px;
+  padding: 12px 10px;
+
+  border: none;
+  border-radius: 11px;
+
+  background: #c8102e;
+
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 900;
+
+  letter-spacing: 1px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 6px 17px rgba(200, 16, 46, 0.2);
+
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease;
+}
+
+.table3d-book-button:not(:disabled)::before {
+  content: '';
+
+  position: absolute;
+
+  top: 0;
+  bottom: 0;
+  left: -60%;
+
+  width: 35%;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+
+  transform: skewX(-20deg);
+
+  animation:
+    table3dButtonShine 5s ease infinite;
+
+  pointer-events: none;
+}
+
+@keyframes table3dButtonShine {
+  0%, 65% {
+    left: -60%;
+  }
+
+  95%, 100% {
+    left: 140%;
+  }
+}
+
+.table3d-book-button:hover:not(:disabled) {
+  background: #a30d24;
+
+  transform: translateY(-2px);
+}
+
+.table3d-book-button svg {
+  flex-shrink: 0;
+
+  transition: transform 0.25s ease;
+}
+
+.table3d-book-button:hover:not(:disabled) svg {
+  transform: translateX(4px);
+}
+
+.table3d-confirmation {
+  display: flex;
+  align-items: flex-start;
+
+  gap: 9px;
+
+  margin-top: 15px;
+  padding: 12px;
+
+  border: 1px solid #dbe8c2;
+  border-radius: 9px;
+
+  background: #f5faeb;
+
+  color: #4d7c0f;
+
+  font-size: 11px;
+  line-height: 1.6;
+
+  animation:
+    table3dReceiptEnter 0.4s ease both;
+}
+
+.table3d-confirmation svg {
+  flex-shrink: 0;
+}
+
+.table3d-receipt-note {
+  margin: 12px 0 0;
+
+  color: #a99b8e;
+
+  font-size: 9px;
+  line-height: 1.5;
+
+  text-align: center;
+}
+
+/* =====================================================
+   CUSTOM SCROLLBARS
+===================================================== */
+
+.table3d-scroll {
+  scrollbar-width: thin;
+
+  scrollbar-color:
+    rgba(200, 16, 46, 0.3)
+    transparent;
+}
+
+.table3d-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.table3d-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.table3d-scroll::-webkit-scrollbar-thumb {
+  border-radius: 20px;
+
+  background: rgba(200, 16, 46, 0.3);
+}
+
+.table3d-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 16, 46, 0.6);
+}
+
+/* =====================================================
+   LARGE DESKTOP
+===================================================== */
+
+@media (min-width: 1500px) {
+
+  .table3d-viewport {
+    min-height: 510px;
+  }
+
+  .table3d-menu-list {
+    max-height: 570px;
+  }
+
+  .table3d-dish-photo {
+    width: 65px;
+    height: 65px;
+  }
+
+  .table3d-dish-details h4 {
+    font-size: 14px;
+  }
+}
+
+/* =====================================================
+   SMALL DESKTOP
+===================================================== */
+
+@media (max-width: 1200px) {
+
+  .table3d-main-grid {
+    grid-template-columns:
+      minmax(220px, 0.85fr)
+      minmax(0, 1.4fr);
+
+    gap: 16px;
+  }
+
+  .table3d-receipt {
+    position: static;
+
+    grid-column: 1 / -1;
+  }
+
+  .table3d-receipt-items {
+    display: grid;
+
+    grid-template-columns:
+      repeat(3, minmax(0, 1fr));
+
+    max-height: 270px;
+  }
+
+  .table3d-empty-cart {
+    grid-column: 1 / -1;
+  }
+
+  .table3d-bill {
+    max-width: 450px;
+
+    margin-left: auto;
+  }
+
+  .table3d-book-button {
+    max-width: 450px;
+
+    margin-left: auto;
+  }
+
+  .table3d-viewport {
+    max-height: 530px;
+  }
+
+  .table3d-zoom-wrapper {
+    max-width: 350px;
+  }
+}
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 850px) {
+
+  .table3d-section {
+    padding: 75px 20px;
+  }
+
+  .table3d-main-grid {
+    grid-template-columns: minmax(0, 1fr);
+
+    max-width: 700px;
+
+    margin: 0 auto;
+  }
+
+  .table3d-studio-panel {
+    grid-row: 1;
+  }
+
+  .table3d-menu-panel {
+    grid-row: 2;
+  }
+
+  .table3d-receipt {
+    grid-row: 3;
+  }
+
+  .table3d-menu-list {
+    display: grid;
+
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+
+    max-height: 430px;
+  }
+
+  .table3d-viewport {
+    min-height: 430px;
+
+    aspect-ratio: 1.3;
+  }
+
+  .table3d-zoom-wrapper {
+    width: 65%;
+
+    max-width: 350px;
+  }
+
+  .table3d-receipt-items {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .table3d-section {
+    padding: 65px 13px;
+  }
+
+  .table3d-heading {
+    margin-bottom: 27px;
+  }
+
+  .table3d-eyebrow {
+    font-size: 8px;
+
+    letter-spacing: 1.3px;
+  }
+
+  .table3d-heading h2 {
+    font-size: 40px;
+  }
+
+  .table3d-heading p {
+    font-size: 12px;
+  }
+
+  .table3d-main-grid {
+    gap: 15px;
+  }
+
+  .table3d-menu-panel,
+  .table3d-studio-panel {
+    padding: 15px;
+
+    border-radius: 18px;
+  }
+
+  .table3d-receipt {
+    border-radius: 18px;
+  }
+
+  .table3d-studio-header h3,
+  .table3d-panel-heading h3 {
+    font-size: 19px;
+  }
+
+  .table3d-live-status {
+    font-size: 7px;
+  }
+
+  .table3d-viewport {
+    min-height: 330px;
+
+    aspect-ratio: 1 / 1.1;
+  }
+
+  .table3d-zoom-wrapper {
+    width: 72%;
+
+    max-width: 285px;
+  }
+
+  .table3d-scene {
+    --rotate-x: 25deg;
+  }
+
+  .table3d-camera-controls {
+    top: 8px;
+    right: 8px;
+  }
+
+  .table3d-camera-controls button {
+    width: 30px;
+    height: 30px;
+  }
+
+  .table3d-table-depth {
+    box-shadow:
+      0 5px 0 #4b2b16,
+      0 10px 0 #39200f,
+      0 17px 22px rgba(39, 19, 7, 0.3);
+  }
+
+  .table3d-wood-surface {
+    box-shadow:
+      0 3px 0 #87552c,
+      0 6px 0 #704322,
+      0 10px 0 #56321a,
+      inset 0 2px 5px rgba(255, 238, 205, 0.5);
+  }
+
+  .table3d-table-foot {
+    transform:
+      translate(-50%, -50%)
+      translateZ(-50px);
+  }
+
+  .table3d-table-column {
+    transform:
+      translate(-50%, -50%)
+      translateZ(-25px);
+  }
+
+  .table3d-empty-icon {
+    width: 45px;
+    height: 45px;
+  }
+
+  .table3d-empty-icon svg {
+    width: 23px;
+    height: 23px;
+  }
+
+  .table3d-empty-table {
+    gap: 6px;
+  }
+
+  .table3d-empty-table strong {
+    font-size: 11px;
+  }
+
+  .table3d-empty-table small {
+    font-size: 9px;
+  }
+
+  .table3d-empty-hint {
+    font-size: 7px;
+  }
+
+  .table3d-menu-list {
+    grid-template-columns: minmax(0, 1fr);
+
+    max-height: 380px;
+  }
+
+  .table3d-dish-card {
+    padding: 12px;
+  }
+
+  .table3d-dish-photo {
+    width: 60px;
+    height: 60px;
+  }
+
+  .table3d-dish-details h4 {
+    font-size: 13px;
+  }
+
+  .table3d-add-button {
+    width: 38px;
+    height: 38px;
+  }
+
+  .table3d-receipt-items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .table3d-search input {
+    font-size: 16px;
+  }
+
+  .table3d-arrange-button {
+    padding: 9px;
+
+    font-size: 10px;
+  }
+
+  .table3d-plate-tooltip {
+    font-size: 8px;
+  }
+}
+
+/* =====================================================
+   SMALL MOBILE
+===================================================== */
+
+@media (max-width: 360px) {
+
+  .table3d-section {
+    padding-left: 9px;
+    padding-right: 9px;
+  }
+
+  .table3d-heading h2 {
+    font-size: 34px;
+  }
+
+  .table3d-studio-panel,
+  .table3d-menu-panel {
+    padding: 12px;
+  }
+
+  .table3d-viewport {
+    min-height: 290px;
+  }
+
+  .table3d-studio-header h3 {
+    font-size: 16px;
+  }
+
+  .table3d-live-status {
+    display: none;
+  }
+
+  .table3d-counter-icon {
+    width: 35px;
+    height: 35px;
+  }
+
+  .table3d-plate-counter strong {
+    font-size: 12px;
+  }
+}
+
+/* =====================================================
+   TOUCH SCREEN DEVICES
+===================================================== */
+
+@media (pointer: coarse) {
+
+  .table3d-grip {
+    display: none;
+  }
+
+  .table3d-dish-card,
+  .table3d-food-plate {
+    cursor: default;
+  }
+
+  .table3d-add-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .table3d-quantity button {
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .table3d-dish-card:hover {
+    transform: none;
+  }
+
+  .table3d-food-plate:hover:not(.is-selected) {
+    transform:
+      translate(-50%, -50%)
+      translateZ(8px);
+  }
+}
+
+/* =====================================================
+   REDUCED MOTION ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .table3d-section *,
+  .table3d-section *::before,
+  .table3d-section *::after {
+    animation: none !important;
+
+    transition: none !important;
+
+    scroll-behavior: auto !important;
+  }
+
+  .table3d-steam-container {
+    display: none;
+  }
+}
